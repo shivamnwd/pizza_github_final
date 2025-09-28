@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: pizza-ordering-system
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TWILIO_ACCOUNT_SID
+        value: your_account_sid
+      - key: TWILIO_AUTH_TOKEN
+        value: your_auth_token
+      - key: TWILIO_PHONE_NUMBER
+        value: your_phone_number
+

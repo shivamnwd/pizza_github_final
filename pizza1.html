@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smoky Slice Pizza</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+    /* ================= HEADER ================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: #111;
+      color: #fff;
+    }
+    .header {
+      background: linear-gradient(120deg, #00eaff 0%, #00b4d8 40%, #ff6600 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0;
+      height: auto;
+      box-shadow: 0 8px 32px 0 rgba(0,100,145,0.28), 0 4px 24px 0 rgba(255,102,0,0.18);
+      margin-top: 2px;
+      backdrop-filter: blur(4px);
+      border-bottom: 3px solid #ffb347;
+      position: relative;
+      z-index: 10001;
+    }
+    .header > div:first-child {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 80px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo img {
+      height: 48px;
+      width: auto;
+      display: block;
+    }
+    .brand {
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      font-family: 'Pacifico', 'Poppins', 'Segoe UI', Arial, cursive, sans-serif;
+      color: #ff6600;
+      text-shadow: 0 3px 16px #fff2, 0 2px 12px #ffb347cc, 0 0 24px #00b4d8aa;
+      filter: drop-shadow(0 2px 8px #ffb347cc);
+      padding: 0 16px;
+      border-radius: 10px;
+      background: none;
+      font-style: italic;
+    }
+    .nav {
+      display: flex;
+      gap: 32px;
+      position: relative;
+    }
+    
+    /* Ensure the menu container has proper positioning */
+    .nav > div {
+      position: relative;
+    }
+    .nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.13rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 8px 0;
+      border-bottom: 2.5px solid transparent;
+      transition: border 0.2s, color 0.2s, background 0.2s, box-shadow 0.2s;
+      position: relative;
+      z-index: 1;
+    }
+    .nav a:hover, .nav a.active {
+      color: #fff;
+      background: linear-gradient(120deg, #6a11cb 0%, #2575fc 100%);
+      opacity: 0.85;
+      border-radius: 8px;
+      border-bottom: 2.5px solid #ffb347;
+      box-shadow: 0 2px 12px #ffb34733, 0 1px 4px #00ffcc22;
+      text-shadow: 0 2px 8px #ff660055, 0 1px 2px #00ffcc33;
+    }
+    /* Dropdown menu for Menu nav */
+    .menu-dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #fff;
+      color: #222;
+      min-width: 220px;
+      box-shadow: 0 8px 32px 0 rgba(0,100,145,0.18);
+      border-radius: 0 0 16px 16px;
+      z-index: 9999;
+      padding: 12px 0;
+      border: 2px solid #00b4d8;
+      margin-top: 5px;
+    }
+    .menu-dropdown.show {
+      display:flex;
+      flex-direction: column;
+      animation: dropdownFadeIn 0.3s ease-in-out;
+    }
+    @keyframes dropdownFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .menu-dropdown-item {
+      padding: 12px 24px;
+      cursor: pointer;
+      font-size: 1.08rem;
+      transition: all 0.2s ease;
+      border-bottom: 1px solid #f0f0f0;
+      font-weight: 500;
+      background: #fff;
+      color: #222;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, padding-left 0.2s ease;
+    }
+    .menu-dropdown-item:last-child {
+      border-bottom: none;
+    }
+    .menu-dropdown-item:hover {
+      background: linear-gradient(90deg, #00b4d8, #00eaff);
+      color: #fff;
+      padding-left: 28px;
+      box-shadow: 0 4px 14px rgba(0, 180, 216, 0.35);
+      transform: translateX(6px) scale(1.02);
+      border-left: 4px solid #00ffcc;
+    }
+
+    /* Sequential reveal for dropdown items */
+    .menu-dropdown.show .menu-dropdown-item {
+      opacity: 1;
+      transform: none;
+    }
+    .menu-dropdown.show .menu-dropdown-item:nth-child(1) { transition-delay: 40ms; }
+    .menu-dropdown.show .menu-dropdown-item:nth-child(2) { transition-delay: 80ms; }
+    .menu-dropdown.show .menu-dropdown-item:nth-child(3) { transition-delay: 120ms; }
+    .menu-dropdown.show .menu-dropdown-item:nth-child(4) { transition-delay: 160ms; }
+    .menu-dropdown.show .menu-dropdown-item:nth-child(5) { transition-delay: 200ms; }
+    .menu-dropdown.show .menu-dropdown-item:nth-child(6) { transition-delay: 240ms; }
+    .menu-dropdown.show .menu-dropdown-item:nth-child(7) { transition-delay: 280ms; }
+    .menu-dropdown.show .menu-dropdown-item:nth-child(8) { transition-delay: 320ms; }
+
+    /* =============== ORDER MODAL =============== */
+    #orderModal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.45);
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding-top: 100px;
+    }
+    #orderModal.show {
+      display: flex;
+    }
+    .order-modal-content {
+      background: linear-gradient(120deg, #f8fafc 60%, #e0f7fa 100%);
+      color: #222;
+      border-radius: 6px;
+      padding: 8px 6px 6px 6px;
+      min-width: 160px;
+      max-width: 95vw;
+      max-height: 480px;
+      overflow-y: auto;
+      box-shadow: 0 12px 40px 0 #00b4d888, 0 2px 12px #ff660022;
+      border: 4px solid #00b894;
+      position: relative;
+      animation: orderModalPopIn 0.45s cubic-bezier(.25,1.7,.45,.87);
+      margin-left: 0;
+      transform: none;
+      margin-right: 60px;
+      box-sizing: border-box;
+    }
+    @keyframes orderModalPopIn {
+      0% { transform: scale(0.85) translateY(40px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .order-modal-content .close-modal {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 1.6rem;
+      color: #fff;
+      background: linear-gradient(120deg, #ff6600 60%, #00b4d8 100%);
+      border: none;
+      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px #ff660055;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      z-index: 2;
+    }
+    .order-modal-content .close-modal:hover {
+      background: linear-gradient(120deg, #00b4d8 60%, #ff6600 100%);
+      color: #ff6600;
+      box-shadow: 0 4px 16px #00b4d855;
+    }
+    .order-modal-content h2 {
+      color: #ff6600;
+      margin-bottom: 18px;
+      font-size: 2rem;
+      text-align: center;
+    }
+    .order-modal-content .close-modal {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      font-size: 1.7rem;
+      color: #ff6600;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .order-modal-content input, .order-modal-content textarea, .order-modal-content select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    .order-modal-content button[type='submit'] {
+      background: linear-gradient(90deg, #ff6600, #ffb347 60%, #00ffcc 100%);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 24px;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px #ff660055;
+      transition: background 0.2s, box-shadow 0.2s;
+      margin-top: 8px;
+    }
+    .order-modal-content button[type='submit']:hover {
+      background: linear-gradient(90deg, #00ffcc, #ffb347 60%, #ff6600 100%);
+      box-shadow: 0 4px 16px #00ffcc55;
+    }
+
+    /* =============== PIZZA CARDS =============== */
+    /* --- Creative Menu Titles --- */
+    .menu-title {
+      text-align: center;
+      font-size: 2.6rem;
+      margin-bottom: 30px;
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      position: relative;
+      text-shadow: 0 3px 18px #000a, 0 1px 2px #ffb34799;
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradient-move 3s linear infinite;
+    }
+    .menu-title.menu-main {
+      background-image: linear-gradient(90deg, #ff6600, #ffb347 40%, #ff6600 80%, #fff2 100%);
+      margin-top: 32px;
+    }
+    .menu-title.menu-new {
+      background-image: linear-gradient(90deg, #00ffcc, #ffb347 40%, #ff6600 80%, #fff2 100%);
+      font-size: 1.7rem;
+      margin-top: 20px;
+      margin-bottom: 18px;
+    }
+    @keyframes gradient-move {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    /* --- Slider Alignment --- */
+    .slider-container {
+      overflow-x: auto;
+      overflow-y: visible;
+      white-space: nowrap;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: #ff6600 #222;
+    }
+    .slider-track {
+      display: flex;
+      align-items: stretch;
+      gap: 28px;
+      min-width: 100%;
+      justify-content: center;
+    }
+    .pizza-card, .pizza-card.new-arrival {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .slider-container .pizza-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      margin: 0;
+    }
+    /* --- More Creative Pizza Card --- */
+    .pizza-card {
+      background: linear-gradient(135deg, #232526 70%, #ff6600 120%);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px 0 rgba(255, 102, 0, 0.35), 0 1.5px 8px 0 rgba(0,0,0,0.25);
+      transition: transform 0.3s cubic-bezier(.25,1.7,.45,.87), box-shadow 0.3s cubic-bezier(.25,1.7,.45,.87);
+      position: relative;
+      min-width: 250px;
+      max-width: 290px;
+      min-height: 340px;
+      margin: 0 auto;
+      border: 2.5px solid #ffb347;
+      padding-bottom: 10px;
+    }
+    .pizza-card.new-arrival {
+      background: linear-gradient(135deg, #1a3c40 60%, #00ffcc 120%);
+      border: 2.5px solid #00ffcc;
+      min-height: 480px;
+      max-height: 480px;
+      padding-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pizza-card:hover {
+      transform: scale(1.07) rotate(-1deg);
+      box-shadow: 0 12px 40px 0 rgba(255, 102, 0, 0.55), 0 2px 12px 0 rgba(0,0,0,0.35);
+      border-color: #00ffcc;
+    }
+    .pizza-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 4px solid #ff6600;
+      border-radius: 18px 18px 0 0;
+      box-shadow: 0 4px 16px rgba(255,102,0,0.12);
+    }
+    .pizza-card.new-arrival img {
+      border-bottom: 4px solid #00ffcc;
+    }
+    .pizza-card h3 {
+      text-align: center;
+      margin: 18px 0 8px;
+      font-size: 1.35rem;
+      letter-spacing: 1.5px;
+      color: #ffb347;
+      text-shadow: 1px 1px 2px #000, 0 2px 8px #ff660055;
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .pizza-card.new-arrival h3 {
+      color: #00ffcc;
+      text-shadow: 1px 1px 2px #000, 0 2px 8px #00ffcc55;
+    }
+    .pizza-card p {
+      text-align: center;
+      font-weight: bold;
+      color: #00ffcc;
+      margin-bottom: 10px;
+      font-size: 1.13rem;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 6px #fff2, 0 0px 2px #0008;
+    }
+    .pizza-card.new-arrival p {
+      color: #ffb347;
+      text-shadow: 0 1px 6px #fff2, 0 0px 2px #0008;
+    }
+    .creative-text {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #ff6600;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 6px #fff2, 0 0px 2px #0008;
+      background: linear-gradient(90deg, #fff2, #ffb34733 60%, #fff2);
+      border-radius: 8px;
+      padding: 4px 8px 2px 8px;
+      font-style: italic;
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      min-height: 32px;
+      word-break: break-word;
+      white-space: normal;
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .pizza-card.new-arrival .creative-text {
+      color: #00ffcc;
+      background: linear-gradient(90deg, #fff2, #00ffcc33 60%, #fff2);
+    }
+    .pizza-card .add-cart-btn {
+      background: linear-gradient(90deg, #ff6600, #ffb347 60%, #00ffcc 100%);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 20px;
+      font-size: 1rem;
+      box-shadow: 0 2px 8px #ff660055;
+      transition: background 0.2s, box-shadow 0.2s;
+      margin: 8px auto 0 auto;
+      display: block;
+    }
+    .pizza-card .add-cart-btn:hover {
+      background: linear-gradient(90deg, #00ffcc, #ffb347 60%, #ff6600 100%);
+      box-shadow: 0 4px 16px #00ffcc55;
+    }
+    .pizza-card.new-arrival input[type='radio'] {
+      accent-color: #00ffcc;
+      width: 22px;
+      height: 22px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .pizza-card.new-arrival label {
+      font-size: 1.13rem;
+      font-weight: 600;
+      color: #00ffcc;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 0.5em;
+      margin-top: 10px;
+      width: 90%;
+      padding: 16px 18px;
+      background: linear-gradient(120deg, #232526 60%, #00ffcc22 120%);
+      border: 2px solid #00ffcc;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px #00ffcc22;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .pizza-select-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 1.08rem;
+    }
+    .pizza-select-row label {
+      font-weight: 500;
+      color: #222;
+    }
+
+    /* =============== CART & ORDER FORM =============== */
+    .cart {
+      background: linear-gradient(120deg, #232526 60%, #ff6600 120%);
+      margin: 40px 20px;
+      padding: 28px 24px 24px 24px;
+      border-radius: 22px;
+      box-shadow: 0 8px 32px 0 rgba(255, 102, 0, 0.18), 0 1.5px 8px 0 rgba(0,0,0,0.10);
+      border: 2.5px solid #ffb347;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+    .cart h2 {
+      color: #ff6600;
+      margin-bottom: 18px;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-align: center;
+      background: linear-gradient(90deg, #ff6600, #ffb347 60%, #00ffcc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .cart h2::before {
+      content: '\1F6D2'; /* Shopping cart emoji */
+      font-size: 1.5em;
+      margin-right: 8px;
+      filter: drop-shadow(0 2px 4px #0008);
+    }
+    .cart ul {
+      list-style: none;
+      margin-bottom: 10px;
+      padding-left: 0;
+    }
+    .cart li {
+      margin-bottom: 7px;
+      font-size: 1.08rem;
+      color: #fff;
+      letter-spacing: 1px;
+      padding: 4px 28px 4px 0;
+      border-bottom: 1px dashed #ffb34744;
+      position: relative;
+    }
+    .cart li .remove-btn {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: #ff3b30;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      width: 20px;
+      height: 20px;
+      font-size: 0.85rem;
+      line-height: 20px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(255,59,48,0.35);
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cart li .remove-btn:hover {
+      transform: scale(1.06);
+      background: #e02e24;
+      box-shadow: 0 3px 10px rgba(255,59,48,0.45);
+    }
+
+    /* Modal cart list items remove button */
+    #modalCartList li {
+      position: relative;
+      padding-right: 28px;
+    }
+    #modalCartList li .remove-btn {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: #ff3b30;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      width: 20px;
+      height: 20px;
+      font-size: 0.85rem;
+      line-height: 20px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(255,59,48,0.35);
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    #modalCartList li .remove-btn:hover {
+      transform: scale(1.06);
+      background: #e02e24;
+      box-shadow: 0 3px 10px rgba(255,59,48,0.45);
+    }
+    .cart p {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #00ffcc;
+      font-weight: 600;
+      margin: 12px 0 18px 0;
+      letter-spacing: 1px;
+    }
+    .cart button, .order-form button {
+      background: linear-gradient(90deg, #ff6600, #ffb347 60%, #00ffcc 100%);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 24px;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 8px #ff660055;
+      transition: background 0.2s, box-shadow 0.2s;
+      margin-top: 8px;
+    }
+    .cart button:hover, .order-form button:hover {
+      background: linear-gradient(90deg, #00ffcc, #ffb347 60%, #ff6600 100%);
+      box-shadow: 0 4px 16px #00ffcc55;
+    }
+    .order-form input, .order-form textarea, .order-form button {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+    .order-form button {
+      background: #ff6600;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .order-form button:hover {
+      background: #e65500;
+    }
+
+    /* =============== FOOTER =============== */
+    footer {
+      background: linear-gradient(90deg, #232526 0%, #00b4d8 100%);
+      text-align: center;
+      padding: 36px 20px 28px 20px;
+      font-size: 1.18rem;
+      color: #fff;
+      margin-top: 40px;
+      border-radius: 38px 38px 0 0;
+      box-shadow: 0 -4px 24px #00b4d855;
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      letter-spacing: 1.2px;
+      position: relative;
+    }
+    footer .footer-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #ff6600, #ffb347 60%, #00ffcc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+    }
+    footer .footer-contact {
+      margin: 18px 0 10px 0;
+      font-size: 1.13rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    footer .footer-contact a {
+      color: #00ffcc;
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 6px;
+      transition: color 0.2s;
+    }
+    footer .footer-contact a:hover {
+      color: #ffb347;
+    }
+    footer .footer-icon {
+      font-size: 1.3em;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    footer .footer-address {
+      margin-bottom: 10px;
+      color: #ffb347;
+      font-size: 1.08rem;
+      font-weight: 500;
+    }
+    .footer-creative.highlight {
+      box-shadow: 0 -4px 32px #ff6600cc, 0 -4px 24px #00b4d855;
+      animation: highlightFooter 1.2s;
+    }
+    @keyframes highlightFooter {
+      0% { box-shadow: 0 0 0 #ff6600cc; }
+      40% { box-shadow: 0 -4px 32px #ff6600cc, 0 -4px 24px #00b4d855; }
+      100% { box-shadow: 0 -4px 32px #ff6600cc, 0 -4px 24px #00b4d855; }
+    }
+
+    /* =============== HEADER BANNER =============== */
+    .header-banner {
+      position: relative;
+      width: 100%;
+      max-height: 520px;
+      height: 520px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(120deg, #6a11cb 0%, #2575fc 100%);
+      margin-bottom: 0px;
+      margin-top: 1px;
+      border-bottom: 3px solid #ffb347;
+    }
+    .header-banner-img {
+      width: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      max-height: 320px;
+      filter: brightness(0.85) saturate(1.1);
+      display: block;
+    }
+    .header-banner-heading {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      font-family: 'Bebas Neue', 'Montserrat', 'Poppins', Arial, sans-serif;
+      color: #ff6600;
+      background: rgba(0,100,145,0.32);
+      text-shadow: 0 2px 8px #fff2, 0 1px 2px #ffb34799;
+      z-index: 2;
+      text-align: center;
+      padding: 12px 32px;
+      border-radius: 10px;
+    }
+    .header-banner-video {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      opacity: 0.85;
+      display: block;
+      background: #006491;
+      max-height: 520px;
+      z-index: 0;
+    }
+    @media (max-width: 700px) {
+      .header-banner-heading {
+        font-size: 1.3rem;
+        padding: 8px 12px;
+      }
+      .header-banner-video {
+        max-height: 320px;
+        height: 320px;
+      }
+      .header-banner {
+        max-height: 320px;
+        height: 320px;
+      }
+    }
+    @media (max-width: 700px) {
+      .header > div:first-child {
+        flex-direction: column;
+        height: auto;
+        padding: 8px 8px;
+        gap: 8px;
+      }
+      .nav {
+        gap: 14px;
+      }
+      .brand {
+        font-size: 1.1rem;
+      }
+      .logo img {
+        height: 36px;
+      }
+    }
+    /* --- User Details Modal Modern CSS --- */
+    .user-details-modal-bg {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0; top: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.45);
+      align-items: center;
+      justify-content: center;
+    }
+    .user-details-modal-bg[style*='display: flex'] {
+      display: flex !important;
+    }
+    .user-details-modal-card {
+      background: linear-gradient(120deg, #fff 60%, #e0f7fa 100%);
+      color: #222;
+      border-radius: 28px;
+      padding: 38px 28px 28px 28px;
+      min-width: 320px;
+      max-width: 95vw;
+      box-shadow: 0 8px 32px 0 #00b4d855, 0 2px 12px #ff660022;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: popIn 0.4s cubic-bezier(.25,1.7,.45,.87);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85) translateY(40px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .user-details-modal-card .close-modal {
+      position: absolute;
+      top: 14px;
+      right: 20px;
+      font-size: 2rem;
+      color: #ff6600;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 2;
+      transition: color 0.2s;
+    }
+    .user-details-modal-card .close-modal:hover {
+      color: #00b4d8;
+    }
+    .user-details-avatar {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #ff6600 60%, #00b4d8 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px auto;
+      box-shadow: 0 2px 12px #ff660055;
+      font-size: 2.5rem;
+      color: #fff;
+    }
+    .user-details-heading {
+      color: #ff6600;
+      margin-bottom: 18px;
+      font-size: 2rem;
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #ff6600, #ffb347 60%, #00ffcc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .user-details-input-group {
+      display: flex;
+      align-items: center;
+      background: #f7f7fa;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px #00b4d822;
+      margin-bottom: 16px;
+      padding: 0 10px;
+      width: 100%;
+    }
+    .user-details-input-icon {
+      font-size: 1.3rem;
+      margin-right: 8px;
+      color: #00b4d8;
+    }
+    .user-details-input-group input,
+    .user-details-input-group textarea {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 1.08rem;
+      padding: 12px 0;
+      width: 100%;
+      color: #222;
+      resize: none;
+    }
+    .user-details-input-group textarea {
+      min-height: 48px;
+      max-height: 120px;
+    }
+    .user-details-submit-btn {
+      background: linear-gradient(90deg, #ff6600, #ffb347 60%, #00ffcc 100%);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      padding: 14px 0;
+      border-radius: 24px;
+      font-size: 1.15rem;
+      box-shadow: 0 2px 8px #ff660055;
+      transition: background 0.2s, box-shadow 0.2s;
+      margin-top: 8px;
+      width: 100%;
+    }
+    .user-details-submit-btn:hover {
+      background: linear-gradient(90deg, #00ffcc, #ffb347 60%, #ff6600 100%);
+      box-shadow: 0 4px 16px #00ffcc55;
+    }
+    @media (max-width: 600px) {
+      .user-details-modal-card {
+        min-width: 0;
+        width: 98vw;
+        padding: 18px 4vw 18px 4vw;
+      }
+      .user-details-heading {
+        font-size: 1.2rem;
+      }
+      .user-details-avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div>
+              <span class="brand">SMOKY SLICE</span>
+      <nav class="nav">
+        <a href="#" id="homeLink" style="margin-top:0.5px;display:inline-block;">Home</a>
+        <div style="position:relative;display:inline-block;">
+          <a href="#" id="menuLink" style="margin-top:2px;display:inline-block;position:relative;">Menu</a>
+          <div class="menu-dropdown" id="menuDropdown">
+            <div class="menu-dropdown-item">Veg Margarita</div>
+            <div class="menu-dropdown-item">Veg Farm Fresh</div>
+            <div class="menu-dropdown-item">Pepperoni Pizza</div>
+            <div class="menu-dropdown-item">Meatza Pizza</div>
+            <div class="menu-dropdown-item">Cheese Bread Sticks</div>
+            <div class="menu-dropdown-item">Devil Pizza</div>
+            <div class="menu-dropdown-item">Stuffed Garlic Bread (Veg/Non Veg)</div>
+            <div class="menu-dropdown-item">Corn Pizza</div>
+          </div>
+
+        </div>
+        <a href="#" id="orderLink">Order Online</a>
+        <a href="#" id="contactLink">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <!-- Order Modal: 2-column layout with selected pizza box -->
+  <div id="orderModal">
+    <div class="order-modal-content" style="display:flex;gap:32px;flex-wrap:wrap;min-width:0;">
+      <div style="flex:1 1 260px;min-width:220px;">
+        <button class="close-modal" onclick="closeOrderModal()">&times;</button>
+        <h2>Order Online</h2>
+        <form id="singlePizzaOrderForm" onsubmit="addOrderToModalCart(event)">
+          <select id="pizzaSelect" required style="margin-bottom:10px;">
+            <option value="">Select Pizza</option>
+            <option value="Veg Margarita">Veg Margarita</option>
+            <option value="Veg Farm Fresh">Veg Farm Fresh</option>
+            <option value="Pepperoni Pizza">Pepperoni Pizza</option>
+            <option value="Meatza Pizza">Meatza Pizza</option>
+            <option value="Cheese Bread Sticks">Cheese Bread Sticks</option>
+            <option value="Devil Pizza">Devil Pizza</option>
+            <option value="Stuffed Garlic Bread">Stuffed Garlic Bread</option>
+            <option value="Corn Pizza">Corn Pizza</option>
+          </select>
+          <span id="sgb-type-select" style="display:none;margin-bottom:10px;">
+            <label><input type="radio" name="sgb-type-modal" value="Veg" checked> Veg (₹230)</label>
+            <label style="margin-left:8px;"><input type="radio" name="sgb-type-modal" value="Non Veg"> Non Veg (₹250)</label>
+          </span>
+          <input type="number" id="pizzaQty" min="1" max="10" value="1" required style="width:60px;margin-bottom:10px;">
+          <div id="orderPrice" style="font-size:1.1rem;color:#ff6600;font-weight:600;margin-bottom:10px;min-height:1.2em;"></div>
+          <button type="submit">Add to Cart</button>
+        </form>
+      </div>
+      <div style="flex:1 1 220px;min-width:200px;background:#f7f7fa;border-radius:16px;padding:18px 16px;box-shadow:0 2px 12px #00b4d822;display:flex;flex-direction:column;align-items:center;">
+        <div style="font-size:1.25rem;font-weight:700;color:#ff6600;margin-bottom:10px;">Selected Pizza</div>
+        <ul id="modalCartList" style="width:100%;list-style:none;padding:0 0 8px 0;margin:0 0 8px 0;min-height:40px;"></ul>
+        <div id="modalCartTotal" style="font-size:1.1rem;color:#00b4d8;font-weight:700;margin-bottom:12px;">Total: ₹0/-</div>
+        <button id="orderNowBtn" style="background:linear-gradient(90deg,#ff6600,#ffb347 60%,#00ffcc 100%);color:#fff;font-weight:bold;cursor:pointer;border:none;padding:12px 28px;border-radius:24px;font-size:1.1rem;box-shadow:0 2px 8px #ff660055;transition:background 0.2s,box-shadow 0.2s;">Order Now</button>
+      </div>
+    </div>
+  </div>
+  <!-- New modal for user details -->
+  <div id="userDetailsModal" class="user-details-modal-bg">
+    <div class="user-details-modal-card">
+      <button class="close-modal" onclick="closeUserDetailsModal()">&times;</button>
+      <div class="user-details-avatar">
+        <span>🍕</span>
+      </div>
+      <h2 class="user-details-heading">Enter Your Details</h2>
+      <form id="userDetailsForm" onsubmit="submitFinalOrder(event)">
+        <div class="user-details-input-group">
+          <span class="user-details-input-icon">👤</span>
+          <input type="text" id="orderName" placeholder="Aapka Naam" required>
+        </div>
+        <div class="user-details-input-group">
+          <span class="user-details-input-icon">📱</span>
+          <input type="tel" id="orderPhone" placeholder="Phone Number" required>
+        </div>
+        <div class="user-details-input-group">
+          <span class="user-details-input-icon">🏠</span>
+          <textarea id="orderAddress" placeholder="Delivery Address" required></textarea>
+        </div>
+        <button type="submit" class="user-details-submit-btn">Place Order</button>
+      </form>
+  </div>
+  </div>
+  <div class="header-banner">
+    <video class="header-banner-video" autoplay muted loop playsinline preload="auto">
+      <source src="pizza video/pizzavideo.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div class="header-banner-heading">Wood Fire Pizza</div>
+  </div>
+  <section class="menu-section">
+    <h2 class="menu-title menu-main">Our Menu</h2>
+    <div class="slider-container">
+      <div class="slider-track">
+        <div class="pizza-card">
+          <img src="Pizza photo/1.png" alt="Pizza 1">
+          <h3>VEG MARGARITA</h3>
+          <p>₹180/-</p>
+          <div class="creative-text">Classic, Cheesy, Timeless!</div>
+          <button class="add-cart-btn" onclick="addToCart('VEG MARGARITA', 180)">Add to Cart</button>
+        </div>
+        <div class="pizza-card">
+          <img src="Pizza photo/2.png" alt="Pizza 2">
+          <h3>VEG FARM FRESH</h3>
+          <p>₹210/-</p>
+          <div class="creative-text">Loaded with Fresh Veggies!</div>
+          <button class="add-cart-btn" onclick="addToCart('VEG FARM FRESH', 210)">Add to Cart</button>
+        </div>
+        <div class="pizza-card">
+          <img src="Pizza photo/3.png" alt="Pizza 3">
+          <h3>PEPPERONI PIZZA</h3>
+          <p>₹230/-</p>
+          <div class="creative-text">Spicy, Savory, Satisfying!</div>
+          <button class="add-cart-btn" onclick="addToCart('PEPPERONI PIZZA', 230)">Add to Cart</button>
+        </div>
+        <div class="pizza-card">
+          <img src="Pizza photo/4.png" alt="Pizza 4">
+          <h3>MEATZA PIZZA</h3>
+          <p>₹195/-</p>
+          <div class="creative-text">Meaty, Juicy, Delicious!</div>
+          <button class="add-cart-btn" onclick="addToCart('MEATZA PIZZA', 195)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <h2 class="menu-title menu-new" style="margin-top:40px;">New Arrivals</h2>
+    <div class="slider-container">
+      <div class="slider-track">
+        <div class="pizza-card new-arrival">
+          <img src="Pizza photo/na1.png" alt="New Arrival 1">
+          <h3>CHEESE BREAD STICKS</h3>
+          <p>₹185/-</p>
+          <div class="creative-text">Crispy, Cheesy & Irresistible!</div>
+          <button class="add-cart-btn" onclick="addToCart('CHEESE BREAD STICKS', 185)">Add to Cart</button>
+        </div>
+        <div class="pizza-card new-arrival">
+          <img src="Pizza photo/na2.png" alt="New Arrival 2">
+          <h3>DEVIL PIZZA</h3>
+          <p>₹285/-</p>
+          <div class="creative-text">Spicy, Fiery, Unforgettable!</div>
+          <button class="add-cart-btn" onclick="addToCart('DEVIL PIZZA', 285)">Add to Cart</button>
+        </div>
+        <div class="pizza-card new-arrival">
+          <img src="Pizza photo/na3.png" alt="New Arrival 3">
+          <h3>STUFFED GARLIC BREAD<br><span style='font-size:0.95em;'>(VEG & NON VEG)</span></h3>
+          <div class="radio-group">
+            <label>
+              <input type="radio" name="sgb-type" value="veg" checked> Veg ₹230/-
+            </label>
+            <label>
+              <input type="radio" name="sgb-type" value="nonveg"> Non Veg ₹250/-
+            </label>
+          </div>
+          <button class="add-cart-btn" onclick="addStuffedGarlicBreadToCart()">Add to Cart</button>
+        </div>
+        <div class="pizza-card new-arrival">
+          <img src="Pizza photo/na4.png" alt="New Arrival 4">
+          <h3>CORN PIZZA</h3>
+          <p>₹155/-</p>
+          <div class="creative-text">Sweet Corn, Cheesy Perfection!</div>
+          <button class="add-cart-btn" onclick="addToCart('CORN PIZZA', 155)">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="cart">
+    <h2>Your Cart</h2>
+    <ul id="cartList"></ul>
+    <p>Total: ₹<span id="totalAmount">0</span>/-</p>
+    <form class="order-form" onsubmit="submitOrder(event)">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <textarea id="address" placeholder="Delivery Address" required></textarea>
+      <button type="submit">Place Order</button>
+    </form>
+  </div>
+  <footer class="footer-creative">
+    <div class="footer-main">
+      <div class="footer-title">Contact <span>Smoky Slice</span></div>
+      <div class="footer-contact-row">
+        <div class="footer-contact-item">
+          <span class="footer-icon">📞</span>
+          <a href="tel:+919876543210">+91 98765 43210</a>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-icon">✉️</span>
+          <a href="mailto:info@smokyslice.com">info@smokyslice.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-icon">🏠</span>
+          CTOI, Clement Town
+        </div>
+      </div>
+      <div class="footer-social-row">
+        <a href="#" class="footer-social" title="Instagram">&#x1F4F7;</a>
+        <a href="#" class="footer-social" title="Facebook">&#x1F426;</a>
+        <a href="#" class="footer-social" title="Twitter">&#x1F426;</a>
+      </div>
+      <div class="footer-copy"><b><mark> &copy; This Website is Maintained by 14IDSR IT CELL.</mark></b></div>
+    </div>
+  </footer>
+  <script>
+let cart = [];
+function addToCart(name, price) {
+  cart.push({ name, price });
+  updateCart();
+}
+function addStuffedGarlicBreadToCart() {
+  const type = document.querySelector('input[name="sgb-type"]:checked').value;
+  if (type === "veg") {
+    addToCart("STUFFED GARLIC BREAD (VEG)", 230);
+  } else {
+    addToCart("STUFFED GARLIC BREAD (NON VEG)", 250);
+  }
+}
+function updateCart() {
+  const cartList = document.getElementById('cartList');
+  const totalAmount = document.getElementById('totalAmount');
+  cartList.innerHTML = '';
+  let total = 0;
+  cart.forEach((item, index) => {
+    total += item.price;
+    const li = document.createElement('li');
+    li.innerHTML = `${item.name} - ₹${item.price} <button class="remove-btn" onclick="removeFromCart(${index})">&times;</button>`;
+    cartList.appendChild(li);
+  });
+  totalAmount.textContent = total;
+}
+
+function removeFromCart(index) {
+  if (index >= 0 && index < cart.length) {
+    cart.splice(index, 1);
+    updateCart();
+  }
+}
+// Dropdown for Menu
+const menuLink = document.getElementById('menuLink');
+const menuDropdown = document.getElementById('menuDropdown');
+
+// Toggle dropdown when Menu is clicked
+menuLink.addEventListener('click', function(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  console.log('Menu clicked!'); // Debug log
+  menuDropdown.classList.toggle('show');
+  console.log('Dropdown show class:', menuDropdown.classList.contains('show')); // Debug log
+});
+
+// Close dropdown when clicking outside
+document.addEventListener('click', function(e) {
+  if (!menuLink.contains(e.target) && !menuDropdown.contains(e.target)) {
+    menuDropdown.classList.remove('show');
+  }
+});
+
+// Close dropdown when clicking on dropdown items
+document.querySelectorAll('.menu-dropdown-item').forEach(item => {
+  item.addEventListener('click', function() {
+    menuDropdown.classList.remove('show');
+    // You can add navigation logic here if needed
+    console.log('Selected menu item:', this.textContent);
+  });
+});
+// Home scroll
+const homeLink = document.getElementById('homeLink');
+homeLink.addEventListener('click', function(e) {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+// Contact scroll and highlight
+const contactLink = document.getElementById('contactLink');
+const footer = document.querySelector('.footer-creative');
+contactLink.addEventListener('click', function(e) {
+  e.preventDefault();
+  footer.scrollIntoView({ behavior: 'smooth' });
+  footer.classList.add('highlight');
+  setTimeout(() => footer.classList.remove('highlight'), 1400);
+});
+// Order Online modal
+const orderLink = document.getElementById('orderLink');
+const orderModal = document.getElementById('orderModal');
+orderLink.addEventListener('click', function(e) {
+  e.preventDefault();
+  orderModal.classList.add('show');
+});
+function closeOrderModal() {
+  orderModal.classList.remove('show');
+}
+// Ensure close button always closes modal
+const pizzaPrices = {
+  'Veg Margarita': 180,
+  'Veg Farm Fresh': 210,
+  'Pepperoni Pizza': 230,
+  'Meatza Pizza': 195,
+  'Cheese Bread Sticks': 185,
+  'Devil Pizza': 285,
+  'Stuffed Garlic Bread (Veg)': 230,
+  'Stuffed Garlic Bread (Non Veg)': 250,
+  'Corn Pizza': 155
+};
+const pizzaSelect = document.getElementById('pizzaSelect');
+const pizzaQty = document.getElementById('pizzaQty');
+const orderPrice = document.getElementById('orderPrice');
+const sgbTypeSelect = document.getElementById('sgb-type-select');
+function updateOrderModalPrice() {
+  let pizza = pizzaSelect.value;
+  let qty = parseInt(pizzaQty.value) || 1;
+  let price = 0;
+  if (pizza === 'Stuffed Garlic Bread') {
+    sgbTypeSelect.style.display = '';
+    const sgbType = document.querySelector('input[name="sgb-type-modal"]:checked').value;
+    price = pizzaPrices[`Stuffed Garlic Bread (${sgbType})`];
+    orderPrice.textContent = price ? `Price: ₹${price}/-  |  Total: ₹${price * qty}/-` : '';
+  } else {
+    sgbTypeSelect.style.display = 'none';
+    price = pizzaPrices[pizza];
+    orderPrice.textContent = price ? `Price: ₹${price}/-  |  Total: ₹${price * qty}/-` : '';
+  }
+}
+pizzaSelect.addEventListener('change', updateOrderModalPrice);
+pizzaQty.addEventListener('input', updateOrderModalPrice);
+document.querySelectorAll('input[name="sgb-type-modal"]').forEach(radio => {
+  radio.addEventListener('change', updateOrderModalPrice);
+});
+function addOrderToCart(e) {
+  e.preventDefault();
+  const pizza = pizzaSelect.value;
+  const qty = parseInt(pizzaQty.value) || 1;
+  let name = pizza;
+  let price = 0;
+  if (!pizza) return;
+  if (pizza === 'Stuffed Garlic Bread') {
+    const sgbType = document.querySelector('input[name="sgb-type-modal"]:checked').value;
+    name = `Stuffed Garlic Bread (${sgbType})`;
+    price = pizzaPrices[name];
+  } else {
+    price = pizzaPrices[pizza];
+  }
+  for (let i = 0; i < qty; i++) {
+    addToCart(name, price);
+  }
+  // Reset only pizza/qty fields for next add
+  pizzaSelect.value = '';
+  pizzaQty.value = 1;
+  sgbTypeSelect.style.display = 'none';
+  orderPrice.textContent = '';
+}
+let modalCart = [];
+function addOrderToModalCart(e) {
+  e.preventDefault();
+  const pizza = pizzaSelect.value;
+  const qty = parseInt(pizzaQty.value) || 1;
+  let name = pizza;
+  let price = 0;
+  if (!pizza) return;
+  if (pizza === 'Stuffed Garlic Bread') {
+    const sgbType = document.querySelector('input[name="sgb-type-modal"]:checked').value;
+    name = `Stuffed Garlic Bread (${sgbType})`;
+    price = pizzaPrices[name];
+  } else {
+    price = pizzaPrices[pizza];
+  }
+  // Add to modal cart
+  let found = modalCart.find(item => item.name === name);
+  if (found) {
+    found.qty += qty;
+  } else {
+    modalCart.push({ name, price, qty });
+  }
+  updateModalCart();
+  // Reset only pizza/qty fields for next add
+  pizzaSelect.value = '';
+  pizzaQty.value = 1;
+  sgbTypeSelect.style.display = 'none';
+  orderPrice.textContent = '';
+  pizzaSelect.focus();
+}
+function updateModalCart() {
+  const list = document.getElementById('modalCartList');
+  const totalDiv = document.getElementById('modalCartTotal');
+  list.innerHTML = '';
+  let total = 0;
+  modalCart.forEach((item, index) => {
+    total += item.price * item.qty;
+    const li = document.createElement('li');
+    li.innerHTML = `${item.name} x${item.qty} - ₹${item.price * item.qty} <button class="remove-btn" onclick="removeFromModalCart(${index})">&times;</button>`;
+    list.appendChild(li);
+  });
+  totalDiv.textContent = `Total: ₹${total}/-`;
+}
+
+function removeFromModalCart(index) {
+  if (index >= 0 && index < modalCart.length) {
+    if (modalCart[index].qty > 1) {
+      modalCart[index].qty -= 1;
+    } else {
+      modalCart.splice(index, 1);
+    }
+    updateModalCart();
+  }
+}
+document.getElementById('orderNowBtn').onclick = function() {
+  if (modalCart.length === 0) { alert('Please add at least one pizza!'); return; }
+  document.getElementById('userDetailsModal').style.display = 'flex';
+};
+function closeUserDetailsModal() {
+  document.getElementById('userDetailsModal').style.display = 'none';
+}
+async function submitFinalOrder(e) {
+  e.preventDefault();
+  
+  const customerName = document.getElementById('orderName').value;
+  const customerPhone = document.getElementById('orderPhone').value;
+  const customerAddress = document.getElementById('orderAddress').value;
+  
+  if (modalCart.length === 0) {
+    alert('Please add at least one item to cart!');
+    return;
+  }
+  
+  // Calculate total amount
+  const totalAmount = modalCart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  
+  // Prepare order data
+  const orderData = {
+    customer_name: customerName,
+    customer_phone: customerPhone,
+    customer_address: customerAddress,
+    items: modalCart,
+    total_amount: totalAmount
+  };
+  
+  try {
+    // Show loading
+    const submitBtn = document.querySelector('.user-details-submit-btn');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Placing Order...';
+    submitBtn.disabled = true;
+    
+    // Send order to backend
+    const response = await fetch('/api/orders', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(orderData)
+    });
+    
+    const result = await response.json();
+    
+    if (response.ok) {
+      // Success
+      alert(`🎉 Order placed successfully!\n\nOrder ID: ${result.orderId}\nTotal: ₹${totalAmount}\n\nThank you for choosing Smoky Slice!`);
+      
+      // Clear cart and forms
+      modalCart = [];
+      updateModalCart();
+      document.getElementById('userDetailsForm').reset();
+      closeUserDetailsModal();
+      closeOrderModal();
+    } else {
+      // Error
+      alert('Error placing order: ' + result.error);
+    }
+  } catch (error) {
+    console.error('Error placing order:', error);
+    alert('Error placing order. Please try again.');
+  } finally {
+    // Reset button
+    const submitBtn = document.querySelector('.user-details-submit-btn');
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+  }
+}
+
+// Submit order from main cart
+async function submitOrder(event) {
+  event.preventDefault();
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const address = document.getElementById('address').value;
+  
+  if (cart.length === 0) {
+    alert('Please add items to cart first!');
+    return;
+  }
+  
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+  
+  // Prepare order data
+  const orderData = {
+    customer_name: name,
+    customer_phone: phone,
+    customer_address: address,
+    items: cart.map(item => ({ name: item.name, price: item.price, qty: 1 })),
+    total_amount: total
+  };
+  
+  try {
+    // Show loading
+    const submitBtn = event.target.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Placing Order...';
+    submitBtn.disabled = true;
+    
+    // Send order to backend
+    const response = await fetch('/api/orders', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(orderData)
+    });
+    
+    const result = await response.json();
+    
+    if (response.ok) {
+      // Success
+      alert(`🎉 Order placed successfully!\n\nOrder ID: ${result.orderId}\nTotal: ₹${total}\n\nThank you for choosing Smoky Slice!`);
+      
+      // Clear cart and form
+      cart = [];
+      updateCart();
+      document.getElementById('name').value = '';
+      document.getElementById('phone').value = '';
+      document.getElementById('address').value = '';
+    } else {
+      // Error
+      alert('Error placing order: ' + result.error);
+    }
+  } catch (error) {
+    console.error('Error placing order:', error);
+    alert('Error placing order. Please try again.');
+  } finally {
+    // Reset button
+    const submitBtn = event.target.querySelector('button[type="submit"]');
+    submitBtn.textContent = originalText;
+    submitBtn.disabled = false;
+  }
+}
+
+// Test function for dropdown
+function testDropdown() {
+  const menuDropdown = document.getElementById('menuDropdown');
+  console.log('Testing dropdown...');
+  console.log('Current display:', menuDropdown.style.display);
+  console.log('Current classes:', menuDropdown.className);
+  
+  menuDropdown.classList.toggle('show');
+  console.log('After toggle - show class:', menuDropdown.classList.contains('show'));
+  console.log('After toggle - display:', menuDropdown.style.display);
+}
+  </script>
+</body>
+</html>
